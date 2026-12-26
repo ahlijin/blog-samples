@@ -80,6 +80,7 @@ for i in range(1, len(hs)):
 rng = np.random.default_rng(0)
 t = np.linspace(0, 1, 1000)
 accel = 2.0 + 0.1 * rng.normal(size=1000)  # 带噪声的加速度
-velocity = np.cumsum(accel) * (t[1] - t[0])  # 梯形近似
+dt = t[1] - t[0]
+velocity = np.concatenate(([0.0], np.cumsum(0.5 * (accel[1:] + accel[:-1]) * dt)))  # 逐段梯形
 print(f"\ndiscrete integration: final velocity ≈ {velocity[-1]:.4f} "
       f"(expected ≈ {2.0 * 1.0:.4f})")
